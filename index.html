@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080f">
+  <meta name="description" content="The Underground — your campus, unfiltered.">
+  <title>The Underground — Your campus, unfiltered.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=4">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass-panel" aria-label="Main navigation">
+      <a class="brand" href="#" data-page="home" aria-label="The Underground home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">the<span>underground</span></span>
+      </a>
+
+      <div class="campus-label"><span class="live-dot"></span> CAMPUS NETWORK</div>
+
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-link" data-page="explore"><span class="nav-icon">⌕</span>Explore</button>
+        <button class="nav-link" data-page="popular"><span class="nav-icon">↗</span>Popular</button>
+        <button class="nav-link" data-page="latest"><span class="nav-icon">◷</span>Latest</button>
+        <button class="nav-link" data-page="saved"><span class="nav-icon">◇</span>Saved</button>
+      </nav>
+
+      <div class="side-heading">YOUR SPACE <button class="tiny-plus" id="addCommunity" aria-label="Explore communities">+</button></div>
+      <nav class="community-nav" id="sidebarCommunities"></nav>
+
+      <div class="side-heading campus-heading">CAMPUS</div>
+      <nav class="main-nav compact-nav">
+        <button class="nav-link" data-page="events"><span class="nav-icon">▦</span>Events</button>
+        <button class="nav-link" data-page="campus"><span class="nav-icon">⌖</span>Campus board</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="identity-card">
+          <div class="avatar avatar-you">U</div>
+          <div class="identity-copy"><strong>Campus guest</strong><span>Anonymous identity</span></div>
+          <span class="online-indicator"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-column">
+      <header class="mobile-header">
+        <a class="brand" href="#" data-page="home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-name">the<span>underground</span></span>
+        </a>
+        <button class="icon-button glass-control" id="mobileSearch" aria-label="Search">⌕</button>
+      </header>
+
+      <div class="topbar">
+        <div class="breadcrumb"><span>THE UNDERGROUND</span><i>/</i><strong id="breadcrumbCurrent">HOME</strong></div>
+        <label class="search-box glass-control">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search campus, people, discussions..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <button class="icon-button glass-control notification-button" id="notificationsBtn" aria-label="Notifications">♧<i></i></button>
+      </div>
+
+      <section class="page-intro">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span> THE STUDENT NETWORK</div>
+          <h1 id="pageTitle">Your campus,<br><em>unfiltered.</em></h1>
+          <p id="pageSubtitle">A place for the conversations that happen between the lectures.</p>
+        </div>
+        <div class="intro-mark" aria-hidden="true"><span>U</span><i></i></div>
+      </section>
+
+      <section class="feed-toolbar">
+        <div class="feed-tabs" role="tablist" aria-label="Feed filter">
+          <button class="feed-tab active" data-feed="for-you">For you</button>
+          <button class="feed-tab" data-feed="latest">Latest</button>
+          <button class="feed-tab" data-feed="following">Following</button>
+        </div>
+        <button class="sort-button" id="sortButton">◈ <span>Relevant</span> <b>⌄</b></button>
+      </section>
+
+      <section class="composer">
+        <div class="composer-top">
+          <div class="avatar avatar-you">U</div>
+          <button class="composer-prompt" id="openComposer">What's happening on campus?</button>
+        </div>
+        <div class="composer-bottom">
+          <div class="composer-tools"><span class="anonymous-tag"><span class="live-dot"></span> Posting anonymously</span></div>
+          <button class="compose-button" id="openComposer2">Create post <span>↗</span></button>
+        </div>
+      </section>
+
+      <div class="community-strip" id="communityFilters" aria-label="Filter by community"></div>
+      <div class="feed-heading"><h2 id="feedHeading">On your campus</h2><span id="postCount">A few conversations to start</span></div>
+      <section class="post-list" id="postList" aria-live="polite"></section>
+      <div class="empty-state hidden" id="emptyState">
+        <span>◌</span><h3>Nothing here yet</h3><p>Try another community or start the conversation.</p>
+        <button class="text-action" id="clearFilters">Clear filters ↗</button>
+      </div>
+      <footer class="feed-footer">A little less alone. A little more connected. <span>✳</span></footer>
+    </main>
+
+    <aside class="right-column">
+      <section class="right-search-hint"><span class="pulse-ring"></span><div><strong>Your campus is listening.</strong><small>Find your people. Find your place.</small></div></section>
+      <section class="right-section">
+        <div class="section-title"><h3>Trending communities</h3><button data-page="explore">See all ↗</button></div>
+        <div class="trending-list" id="trendingList"></div>
+      </section>
+      <section class="right-section discussion-section">
+        <div class="section-title"><h3>Talking about</h3><span class="live-label">LIVE</span></div>
+        <div class="talking-list">
+          <button class="talking-item" data-search="exam week"><span class="talking-number">01</span><span><strong>Exam week survival</strong><small>12 conversations</small></span><b>↗</b></button>
+          <button class="talking-item" data-search="best food"><span class="talking-number">02</span><span><strong>Best food near campus</strong><small>8 conversations</small></span><b>↗</b></button>
+          <button class="talking-item" data-search="roommates"><span class="talking-number">03</span><span><strong>Roommate stories</strong><small>6 conversations</small></span><b>↗</b></button>
+        </div>
+      </section>
+      <section class="campus-note">
+        <div class="note-icon">✳</div><div class="note-content"><span>THE CAMPUS BOARD</span><strong>Something happening?</strong><p>Share events, useful updates and things everyone should know.</p><button data-page="campus">Open campus board ↗</button></div>
+      </section>
+      <div class="right-footer"><span>THE UNDERGROUND © 2026</span><a href="#" data-page="settings">Community guidelines</a></div>
+    </aside>
+  </div>
+
+  <nav class="mobile-nav glass-panel" aria-label="Mobile navigation">
+    <button class="active" data-page="home"><span>⌂</span>Home</button>
+    <button data-page="explore"><span>⌕</span>Explore</button>
+    <button class="mobile-create" id="mobileCreate" aria-label="Create post">+</button>
+    <button data-page="saved"><span>◇</span>Saved</button>
+    <button data-page="campus"><span>⌖</span>Campus</button>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><span class="eyebrow">THE UNDERGROUND</span><h2 id="modalTitle">Start a conversation</h2></div><button class="icon-button close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <form id="postForm">
+        <label class="field-label" for="postCommunity">Post to</label>
+        <select id="postCommunity" required></select>
+        <label class="field-label" for="postTitle">Title</label>
+        <input id="postTitle" maxlength="110" placeholder="Give your post a title..." required>
+        <label class="field-label" for="postBody">Your thoughts</label>
+        <textarea id="postBody" rows="5" maxlength="1200" placeholder="What's on your mind?" required></textarea>
+        <div class="modal-foot"><span class="anonymous-tag"><span class="live-dot"></span> Anonymous post</span><button class="compose-button" type="submit">Publish post <span>↗</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js?v=4"></script>
+</body>
+</html>
